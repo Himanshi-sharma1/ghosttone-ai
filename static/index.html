@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GhostTone AI — Clone any voice in seconds</title>
+<link rel="stylesheet" href="/style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">◐</span>
+    <span class="brand-name">GhostTone <em>AI</em></span>
+  </div>
+  <div class="status" id="modelStatus">
+    <span class="dot" id="statusDot"></span>
+    <span id="statusText">checking engine…</span>
+  </div>
+</header>
+
+<main class="shell">
+  <section class="hero">
+    <p class="kicker">VOICE CLONING · CPU NATIVE · XTTS v2</p>
+    <h1>Steal a voice<br/><span class="accent">in three seconds.</span></h1>
+    <p class="lede">
+      Upload <strong>6–10 seconds</strong> of clear reference audio, type what
+      you want it to say, and GhostTone streams the cloned voice back — first
+      words start playing in seconds, not minutes.
+    </p>
+  </section>
+
+  <section class="studio">
+    <form id="cloneForm" class="panel">
+      <div class="panel-head">
+        <span class="step">01</span>
+        <h2>Reference sample</h2>
+      </div>
+
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" accept="audio/*,.wav,.mp3,.ogg,.flac,.m4a,.webm" hidden />
+        <div class="dz-inner">
+          <div class="dz-icon">⬆</div>
+          <div class="dz-title" id="dzTitle">Upload 6–10 seconds of clear voice</div>
+          <div class="dz-sub" id="dzSub">MP3 · WAV · OGG · FLAC · M4A — single speaker, quiet room</div>
+        </div>
+      </label>
+
+      <div class="recorder">
+        <button type="button" id="recordBtn" class="ghost-btn">
+          <span class="rec-dot"></span><span id="recordLabel">Record from mic (8 s)</span>
+        </button>
+        <span id="recordTimer" class="timer">00:00</span>
+      </div>
+
+      <audio id="samplePreview" controls hidden></audio>
+
+      <div class="panel-head" style="margin-top: 28px">
+        <span class="step">02</span>
+        <h2>Script</h2>
+      </div>
+
+      <textarea id="textInput" rows="5" maxlength="600"
+        placeholder="Type up to 600 characters. Try: 'In a world where voices can be conjured from a whisper, GhostTone listens.'"></textarea>
+      <div class="meta-row">
+        <label class="lang">
+          <span>Language</span>
+          <select id="languageSelect"></select>
+        </label>
+        <span class="counter"><span id="charCount">0</span> / 600</span>
+      </div>
+
+      <button type="submit" id="generateBtn" class="primary-btn" disabled>
+        <span class="primary-label">Summon voice</span>
+        <span class="primary-arrow">→</span>
+      </button>
+      <p class="hint">Streaming on CPU — first audio usually arrives in ~8–15 s.</p>
+    </form>
+
+    <aside class="panel result-panel" id="resultPanel">
+      <div class="panel-head">
+        <span class="step">03</span>
+        <h2>Output</h2>
+      </div>
+
+      <div id="emptyState" class="empty-state">
+        <div class="wave">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p>Your cloned voice will appear here.</p>
+      </div>
+
+      <div id="loadingState" class="loading-state" hidden>
+        <div class="spinner"></div>
+        <p id="loadingMsg">Cloning timbre…</p>
+        <small id="loadingSub">Analyzing speaker · synthesizing phonemes</small>
+      </div>
+
+      <div id="successState" class="success-state" hidden>
+        <audio id="resultAudio" controls></audio>
+        <div class="result-meta">
+          <span id="resultMetaTime">—</span>
+          <a id="downloadLink" href="#" download class="ghost-btn small">
+            <span>↓</span> Download WAV
+          </a>
+        </div>
+      </div>
+
+      <div id="errorState" class="error-state" hidden>
+        <strong>Could not generate audio.</strong>
+        <p id="errorMsg"></p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="tips">
+    <div class="tip">
+      <span class="tip-num">→</span>
+      <h3>Clean room, single voice</h3>
+      <p>Background noise, music or multiple speakers will smear the clone.</p>
+    </div>
+    <div class="tip">
+      <span class="tip-num">→</span>
+      <h3>Match the language</h3>
+      <p>XTTS v2 is multilingual but cleanest when the sample and script share a language.</p>
+    </div>
+    <div class="tip">
+      <span class="tip-num">→</span>
+      <h3>Respect the source</h3>
+      <p>Only clone voices you own or have explicit permission to use. Not for impersonation.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>GhostTone AI · Coqui XTTS v2 · CPU inference</span>
+  <span>Built for whisper-quiet machines.</span>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

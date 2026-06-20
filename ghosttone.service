@@ -1,0 +1,25 @@
+[Unit]
+Description=GhostTone AI - CPU Voice Cloning Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=YOUR_USERNAME
+Group=YOUR_USERNAME
+WorkingDirectory=/path/to/ghosttone-ai
+Environment=PYTHONUNBUFFERED=1
+Environment=COQUI_TOS_AGREED=1
+Environment=OMP_NUM_THREADS=4
+Environment=MKL_NUM_THREADS=4
+Environment=PORT=9873
+Environment=HOST=0.0.0.0
+ExecStart=/path/to/ghosttone-ai/venv/bin/uvicorn main:app --host 0.0.0.0 --port 9873 --workers 1 --timeout-keep-alive 120
+Restart=always
+RestartSec=5
+StandardOutput=append:/path/to/ghosttone-ai/logs/service.log
+StandardError=append:/path/to/ghosttone-ai/logs/service.err.log
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
